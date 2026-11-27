@@ -1,1 +1,1 @@
-Ovarian cancer is hard to detect early because symptoms appear very late. This project uses Deep Learning on ultrasound / CT images and clinical data to detect ovarian cancer in its early stage with high accuracy, helping doctors start treatment early and save lives.
+An AI-powered ovarian cancer detection system using Machine Learning and Deep Learning techniques to analyze clinical data, identify potential cancer risks, and support early diagnosis. Integrates ensemble learning, explainable AI (SHAP), and an interactive Streamlit interface for risk prediction.
