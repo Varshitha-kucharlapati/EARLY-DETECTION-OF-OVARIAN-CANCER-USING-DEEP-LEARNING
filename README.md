@@ -44,19 +44,4 @@ Training saves the best validation checkpoint as `models/research.pt`, and recor
 .\.venv\Scripts\python.exe -m tests.smoke
 ```
 
-## Usage and limitations
 
-No code or assets from the original uploaded repository were reused. Review the implementation and describe actual contributions accurately when presenting the project. Dependencies and external datasets retain their own license terms. Educational use only, not for medical decisions. Do not upload identifiable patient information. Local development server only.
-
-## Compact real dataset workflow (V4)
-
-Source: [UBC-OCEAN Thumbnails](https://huggingface.co/datasets/NouRed/UBC-OCEAN-Thumbnails), derived from [UBC-OCEAN](https://www.kaggle.com/competitions/UBC-OCEAN), Bashashati et al., 2023. The dataset page lists 513 labeled 300×300 images and a 40.3 MB Parquet file. Review the original competition rules, dataset access conditions and any derivative terms before using it; availability does not imply permission to redistribute. Do not commit source images or trained weights to GitHub without appropriate permission.
-
-After installing the updated `requirements.txt` and confirming permitted use, run from the project folder:
-
-```powershell
-python setup_real.py --confirm-terms
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
-```
-
-The setup command downloads and extracts the dataset automatically, removes pixel-identical duplicates, prepares stratified image-level splits and trains a new CNN. The thumbnail data has no documented patient identifier column; consequently patient-level leakage cannot be ruled out. Metrics are exploratory, not estimates of clinical performance. For patient-independent research use the separate manifest-based workflow above. Output metrics include accuracy, macro precision, macro recall, macro F1 and a confusion matrix. The web app uses the exploratory model only when its checkpoint and metadata are present, and labels its limitations. The geometric demo remains isolated. No real images or medically trained weights are bundled; network access prevented an end-to-end download and real-data training in the packaging environment.
